@@ -6,7 +6,7 @@ Thank you for using Wireframe Plugin! If you're anxious, you can jump right into
 2. Extract the 📦 `wireframe-plugin-master.zip` or 📦 `wireframe-plugin-1.x.x.zip`.
 3. Rename the extracted folder to: 📂 `wireframe-plugin`.
 4. Move the 📁 `wireframe-plugin` folder to your `wp-content/plugins` directory.
-5. Log into WordPress and activate WP Wireframe Plugin! Have fun coding 👓 
+5. Log into WordPress and activate Wireframe Plugin! Have fun coding 👓 
 
 💡 Autoloading |
 ---
