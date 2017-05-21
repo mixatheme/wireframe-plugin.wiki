@@ -8,10 +8,10 @@ Thank you for using Wireframe Plugin! If you're anxious, you can jump right into
 4. Move the 📁 `wireframe-plugin` folder to your `wp-content/plugins` directory.
 5. Log into WordPress and activate Wireframe Plugin! Have fun coding 👓 
 
-💡 Autoloading |
----
-If you use a folder name other than `wireframe-plugin`, then you must require your class files individually or recompile Composer with: `$ composer dump-autoload -o`. |
+| 💡 Autoloading |
+| ------------- |
+| If you use a folder name other than `wireframe-plugin`, then you must require your class files individually or recompile Composer with: `$ composer dump-autoload -o`. |
 
-💡 Multisite Users |
----
-If you are running a `Multisite` installation, you may need to `Network Enable` the `Wireframe Plugin` before it appears in your site's `Plugins` screen. |
+| 💡 Multisite Users |
+| ------------- |
+| If you are running a `Multisite` installation, you may need to `Network Enable` the `Wireframe Plugin` before it appears in your site's `Plugins` screen. |
