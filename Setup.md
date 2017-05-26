@@ -23,7 +23,7 @@ Declare your PHP namespaces and any sub-namespace dependencies **in all of your 
 _Example of the Wireframe Plugin namespace:_
 
 ```php
-namespace MixaTheme\Wireframe\Theme;
+namespace MixaTheme\Wireframe\Plugin;
 ```
 
 | 💡 **TIP** |
