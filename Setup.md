@@ -154,7 +154,7 @@ _What does this code do?_
 
 1. Registers a language service with the Core_Container.
 2. Instantiates the Core_Language object.
-3. Pass-in config data from wireframe_theme_config_language() function.
+3. Pass-in config data from wireframe_plugin_config_language() function.
 
 | 💡 **TIP** |
 | --- |
@@ -200,7 +200,7 @@ _What does this code do?_
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
 ### § 09. Housekeeping
-Check if Wireframe Plugin is properly initialized. You can perform any clean-up tasks here, or simply output a warning if `$wireframe_theme` fails. Your template files now have access to objects beyond this point.
+Check if Wireframe Plugin is properly initialized. You can perform any clean-up tasks here, or simply output a warning if `$wireframe_plugin` fails. Your template files now have access to objects beyond this point.
 
 _Example error notice hook if initialization fails:_
 
@@ -213,7 +213,7 @@ add_action( 'admin_notices', array( $wireframe_plugin_container->notices, 'error
 ### § 10. Hooks
 After your objects are initialized, you can target any **public** object method you need using `hooks`. You generally do not need to run hooks via the `__construct()` magic method in your objects, since you can always manually fire `hooks` like so...
 
-_Example of the Wireframe Hooks section with array callable syntax:_
+_Example of the Wireframe Plugin Hooks section with array callable syntax:_
 
 ```php
 register_deactivation_hook( __FILE__, array( $wireframe_plugin, 'deactivate' ) );
@@ -223,7 +223,7 @@ register_deactivation_hook( __FILE__, array( $wireframe_plugin, 'deactivate' ) )
 
 | 💡 **TIP** |
 | --- |
-| After you get the hang of Wireframe, you'll probably want to condense things. Your custom theme may or may not need all the docblock comments we provided. You may also wish to put all of your includes into a single file, etc. We feel Wireframe Plugin can be more condensed to save on file size and file count, but we wanted to start you off with a structure we feel helps you the most! |
+| After you get the hang of Wireframe Plugin, you'll probably want to condense things. Your custom theme may or may not need all the docblock comments we provided. You may also wish to put all of your includes into a single file, etc. We feel Wireframe Plugin can be more condensed to save on file size and file count, but we wanted to start you off with a structure we feel helps you the most! |
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
