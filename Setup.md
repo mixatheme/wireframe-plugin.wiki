@@ -32,7 +32,7 @@ namespace MixaTheme\Wireframe\Plugin;
 
 | 💡 **TIP** |
 | --- |
-| If you need to `use` another namespace, don't forget to add an alias `use MixaTheme\Wireframe\Theme\<sub-namespace>\<Object>` declaration within your files. |
+| If you need to `use` another namespace, don't forget to add an alias `use MixaTheme\Wireframe\Plugin\<sub-namespace>\<Object>` declaration within your files. |
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
