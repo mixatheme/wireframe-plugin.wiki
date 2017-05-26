@@ -48,7 +48,7 @@ defined( 'ABSPATH' ) or die();
 
 
 ### § 03. Functions
-Some of your template files and objects may use helper functions. You need to grab them so they're available throughout your theme.
+Some of your files and objects may use helper functions. You need to grab them so they're available throughout your development.
 
 _Example of the Wireframe Helpers section:_
 
@@ -56,14 +56,10 @@ _Example of the Wireframe Helpers section:_
 require_once WIREFRAME_PLUGIN_API . 'functions/functions-helpers.php';
 require_once WIREFRAME_PLUGIN_API . 'functions/functions-views.php';
 ```
-| 💡 **TIP** |
-| --- |
-| You can use `require()` or `require_once()` on final parent files. If you wish to allow child theme overloading, you can use the [`locate_template()`](https://codex.wordpress.org/Function_Reference/locate_template) function. |
-
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
 ### § 04. Objects
-You now need to load any class files for your theme. Use `require_once()` to load your dependencies 1-by-1. This is the default option because some Developers don't use Composer. You can also load classes via Composer's [composer.json](https://github.com/mixatheme/wireframe-plugin/blob/master/composer.json) file. If you prefer autoloading and add new class files, you must re-compile [composer.json](https://github.com/mixatheme/wireframe-plugin/blob/master/composer.json)`. Autoloading is the preferred option for loading your objects.
+You now need to load any class files for your plugin. Use `require_once()` to load your dependencies 1-by-1. This is the default option because some Developers don't use Composer. You can also load classes via Composer's [composer.json](https://github.com/mixatheme/wireframe-plugin/blob/master/composer.json) file. If you prefer autoloading and add new class files, you must re-compile [composer.json](https://github.com/mixatheme/wireframe-plugin/blob/master/composer.json)`. Autoloading is the preferred option for loading your objects.
 
 _Example loading class files manually:_
 
@@ -142,7 +138,7 @@ require_once WIREFRAME_PLUGIN_API . 'config/config-ui.php';
 ### § 07. Services
 Wireframe Plugin "_services_" are closures you register to be added to the (object) Core_Container `$_storage` array. The `Core_Container` holds all your services so you can have access to them later. Your `Core_Plugin` object uses these `services` to instantiate your dependency objects, with config data passed in (as a parameter).
 
-_Example of a Wireframe service with config data passed in:_
+_Example of a Wireframe Plugin service with config data passed in:_
 
 ```php
 $wireframe_plugin_container->language = function () {
@@ -169,9 +165,9 @@ _What does this code do?_
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
 ### § 08. Wireframe
-You can now "wire" all your dependencies together (hence, the name, _Wireframe_) by instantiating your dependencies into the `Core_Plugin` object. Voila! Happy Dance?
+You can now "wire" all your dependencies together (hence, the name, _Wireframe_) by instantiating your dependencies into the `Core_Plugin` object.
 
-_Example of multiple Wireframe services passed into the `Core_Plugin` object:_
+_Example of multiple Wireframe Plugin services passed into the `Core_Plugin` object:_
 
 ```php
 $wireframe_plugin = new Core_Plugin(
