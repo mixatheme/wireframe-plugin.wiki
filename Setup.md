@@ -44,6 +44,9 @@ _Example to deny loading a file directly:_
 defined( 'ABSPATH' ) or die();
 ```
 
+[Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
+
+
 ### § 03. Functions
 Some of your template files and objects may use helper functions. You need to grab them so they're available throughout your theme.
 
