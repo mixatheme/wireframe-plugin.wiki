@@ -140,7 +140,7 @@ require_once WIREFRAME_PLUGIN_API . 'config/config-ui.php';
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
 ### § 07. Services
-Wireframe Plugin "_services_" are closures you register to be added to the (object) Core_Container `$_storage` array. The `Core_Container` holds all your services so you can have access to them later. Your `Core_Theme` object uses these `services` to instantiate your dependency objects, with config data passed in (as a parameter).
+Wireframe Plugin "_services_" are closures you register to be added to the (object) Core_Container `$_storage` array. The `Core_Container` holds all your services so you can have access to them later. Your `Core_Plugin` object uses these `services` to instantiate your dependency objects, with config data passed in (as a parameter).
 
 _Example of a Wireframe service with config data passed in:_
 
@@ -169,9 +169,9 @@ _What does this code do?_
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
 ### § 08. Wireframe
-You can now "wire" all your dependencies together (hence, the name, _Wireframe_) by instantiating your dependencies into the `Core_Theme()` object. Voila! Happy Dance?
+You can now "wire" all your dependencies together (hence, the name, _Wireframe_) by instantiating your dependencies into the `Core_Plugin` object. Voila! Happy Dance?
 
-_Example of multiple Wireframe services passed into the `Core_Theme` object:_
+_Example of multiple Wireframe services passed into the `Core_Plugin` object:_
 
 ```php
 $wireframe_plugin = new Core_Plugin(
@@ -190,7 +190,7 @@ $wireframe_plugin = new Core_Plugin(
 
 _What does this code do?_
 
-1. Instantiates the Core_Theme object.
+1. Instantiates the Core_Plugin object.
 2. Pass-in services objects as dependencies.
 
 | 💡 **TIP** |
