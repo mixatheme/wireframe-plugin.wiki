@@ -205,7 +205,7 @@ Check if Wireframe Plugin is properly initialized. You can perform any clean-up 
 _Example error notice hook if initialization fails:_
 
 ```php
-add_action( 'admin_notices', array( $wireframe_theme_container->notices, 'error_init' ), 10, 0 );
+add_action( 'admin_notices', array( $wireframe_plugin_container->notices, 'error_init' ), 10, 0 );
 ```
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
@@ -216,7 +216,7 @@ After your objects are initialized, you can target any **public** object method 
 _Example of the Wireframe Hooks section with array callable syntax:_
 
 ```php
-add_action( 'after_switch_theme', array( $wireframe_theme_container->notices, 'warn_activated' ), 10, 0 );
+register_deactivation_hook( __FILE__, array( $wireframe_plugin, 'deactivate' ) );
 ```
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
