@@ -200,7 +200,7 @@ _What does this code do?_
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
 ### § 09. Housekeeping
-Check if Wireframe Plugin is properly initialized. You can perform any clean-up tasks here, or simply output a warning if `$wireframe_plugin` fails. Your template files now have access to objects beyond this point.
+Check if Wireframe Plugin is properly initialized. You can perform any clean-up tasks here, or simply output a warning if `$wireframe_plugin` fails. Your files now have access to objects beyond this point.
 
 _Example error notice hook if initialization fails:_
 
