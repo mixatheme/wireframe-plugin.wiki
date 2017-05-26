@@ -1,4 +1,4 @@
-Thank you for using Wireframe Plugin! If you're anxious, you can jump right into the [Quickstart](https://github.com/mixatheme/wireframe-plugin/wiki#quickstart) below or leisurely browse this :books: Wiki if you're stuck. Good luck, have fun :tada: 
+Thank you for using Wireframe Plugin! If you're anxious, you can jump right into the [Quickstart](https://github.com/mixatheme/wireframe-plugin/wiki#quickstart) below or leisurely browse this :books: Wiki. Good luck, have fun :tada: 
 
 ### Quickstart
 
