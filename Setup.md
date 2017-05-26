@@ -3,15 +3,14 @@ Wireframe Plugin uses the [wireframe.php](https://github.com/mixatheme/wireframe
 
 * § 01. [Namespaces](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-01-namespaces)
 * § 02. [Access](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-02-access)
-* § 03. [Constants](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-03-constants)
-* § 04. [Functions](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-04-functions)
-* § 05. [Objects](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-05-objects)
-* § 06. [Container](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-06-container)
-* § 07. [Configs](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-07-configs)
-* § 08. [Services](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-08-services)
-* § 09. [Wireframe](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-09-wireframe)
-* § 10. [Housekeeping](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-10-housekeeping)
-* § 11. [Hooks](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-11-hooks)
+* § 03. [Functions](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-03-functions)
+* § 04. [Objects](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-04-objects)
+* § 05. [Container](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-05-container)
+* § 06. [Configs](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-06-configs)
+* § 07. [Services](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-07-services)
+* § 08. [Wireframe](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-08-wireframe)
+* § 09. [Housekeeping](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-09-housekeeping)
+* § 10. [Hooks](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#-10-hooks)
 
 | 💡 **TIP** |
 | --- |
@@ -45,24 +44,7 @@ _Example to deny loading a file directly:_
 defined( 'ABSPATH' ) or die();
 ```
 
-### § 03. Constants
-In order to re-use URL's, paths, strings, etc. throughout your files, you need to set constants. The constants for Wireframe Plugin are declared in your [config-constants.php](https://github.com/mixatheme/wireframe-plugin/blob/master/wireframe_dev/wireframe/config/config-constants.php) config file, so you need to grab it.
-
-```php
-require_once get_template_directory() . '/wireframe_dev/wireframe/config/config-constants.php';
-```
-
-_Example of the `config-constants.php` file:_
-
-```php
-define( 'WIREFRAME_PLUGIN_PRODUCT', 'Wireframe Plugin' );
-define( 'WIREFRAME_PLUGIN_TEXTDOMAIN', 'wireframe-plugin' );
-define( 'WIREFRAME_PLUGIN_VERSION', '1.0.0' );
-```
-
-[Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
-
-### § 04. Functions
+### § 03. Functions
 Some of your template files and objects may use helper functions. You need to grab them so they're available throughout your theme.
 
 _Example of the Wireframe Helpers section:_
@@ -77,7 +59,7 @@ require_once WIREFRAME_PLUGIN_API . 'functions/functions-views.php';
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
-### § 05. Objects
+### § 04. Objects
 You now need to load any class files for your theme. Use `require_once()` to load your dependencies 1-by-1. This is the default option because some Developers don't use Composer. You can also load classes via Composer's [composer.json](https://github.com/mixatheme/wireframe-plugin/blob/master/composer.json) file. If you prefer autoloading and add new class files, you must re-compile [composer.json](https://github.com/mixatheme/wireframe-plugin/blob/master/composer.json)`. Autoloading is the preferred option for loading your objects.
 
 _Example loading class files manually:_
@@ -123,7 +105,7 @@ require_once WIREFRAME_PLUGIN_DEV . 'vendor/autoload.php';
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
-### § 06. Container
+### § 05. Container
 Wireframe Plugin needs to wire objects to the Core_Container `$_storage` array. You must first declare a variable for your Core_Container object. Then, you can add services later using closure syntax.
 
 _Example declaration for your services container:_
@@ -134,7 +116,7 @@ $wireframe_plugin_container = new Core_Container();
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
-### § 07. Configs
+### § 06. Configs
 Your services objects need data, so you should grab them. You store your data in callable functions which return arrays of data. These functions are individual config files you then pass into your service objects as a parameter.
 
 _Example:_
@@ -154,7 +136,7 @@ require_once WIREFRAME_PLUGIN_API . 'config/config-ui.php';
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
-### § 08. Services
+### § 07. Services
 Wireframe Plugin "_services_" are closures you register to be added to the (object) Core_Container `$_storage` array. The `Core_Container` holds all your services so you can have access to them later. Your `Core_Theme` object uses these `services` to instantiate your dependency objects, with config data passed in (as a parameter).
 
 _Example of a Wireframe service with config data passed in:_
@@ -183,7 +165,7 @@ _What does this code do?_
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
-### § 09. Wireframe
+### § 08. Wireframe
 You can now "wire" all your dependencies together (hence, the name, _Wireframe_) by instantiating your dependencies into the `Core_Theme()` object. Voila! Happy Dance?
 
 _Example of multiple Wireframe services passed into the `Core_Theme` object:_
@@ -214,7 +196,7 @@ _What does this code do?_
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
-### § 10. Housekeeping
+### § 09. Housekeeping
 Check if Wireframe Plugin is properly initialized. You can perform any clean-up tasks here, or simply output a warning if `$wireframe_theme` fails. Your template files now have access to objects beyond this point.
 
 _Example error notice hook if initialization fails:_
@@ -225,7 +207,7 @@ add_action( 'admin_notices', array( $wireframe_theme_container->notices, 'error_
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
-### § 11. Hooks
+### § 10. Hooks
 After your objects are initialized, you can target any **public** object method you need using `hooks`. You generally do not need to run hooks via the `__construct()` magic method in your objects, since you can always manually fire `hooks` like so...
 
 _Example of the Wireframe Hooks section with array callable syntax:_
