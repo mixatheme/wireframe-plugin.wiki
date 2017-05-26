@@ -55,9 +55,9 @@ require_once get_template_directory() . '/wireframe_dev/wireframe/config/config-
 _Example of the `config-constants.php` file:_
 
 ```php
-define( 'WIREFRAME_THEME_PRODUCT', 'Wireframe Plugin' );
-define( 'WIREFRAME_THEME_TEXTDOMAIN', 'wireframe-plugin' );
-define( 'WIREFRAME_THEME_VERSION', '1.0.0' );
+define( 'WIREFRAME_PLUGIN_PRODUCT', 'Wireframe Plugin' );
+define( 'WIREFRAME_PLUGIN_TEXTDOMAIN', 'wireframe-plugin' );
+define( 'WIREFRAME_PLUGIN_VERSION', '1.0.0' );
 ```
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
@@ -68,12 +68,8 @@ Some of your template files and objects may use helper functions. You need to gr
 _Example of the Wireframe Helpers section:_
 
 ```php
-locate_template( WIREFRAME_THEME_API . 'functions/functions-helpers.php', true, true );
-locate_template( WIREFRAME_THEME_API . 'functions/functions-template-tags.php', true, true );
-locate_template( WIREFRAME_THEME_API . 'functions/functions-admin.php', true, true );
-locate_template( WIREFRAME_THEME_API . 'functions/functions-custom-header.php', true, true );
-locate_template( WIREFRAME_THEME_API . 'functions/functions-jetpack.php', true, true );
-locate_template( WIREFRAME_THEME_API . 'functions/functions-extras.php', true, true );
+require_once WIREFRAME_PLUGIN_API . 'functions/functions-helpers.php';
+require_once WIREFRAME_PLUGIN_API . 'functions/functions-views.php';
 ```
 | 💡 **TIP** |
 | --- |
@@ -87,36 +83,38 @@ You now need to load any class files for your theme. Use `require_once()` to loa
 _Example loading class files manually:_
 
 ```php
-require_once WIREFRAME_THEME_OBJECTS . 'core/core-module-abstract.php';
-require_once WIREFRAME_THEME_OBJECTS . 'core/core-container-interface.php';
-require_once WIREFRAME_THEME_OBJECTS . 'core/core-container.php';
-require_once WIREFRAME_THEME_OBJECTS . 'core/core-enqueue-interface.php';
-require_once WIREFRAME_THEME_OBJECTS . 'core/core-enqueue.php';
-require_once WIREFRAME_THEME_OBJECTS . 'core/core-language-interface.php';
-require_once WIREFRAME_THEME_OBJECTS . 'core/core-language.php';
-require_once WIREFRAME_THEME_OBJECTS . 'core/core-theme-interface.php';
-require_once WIREFRAME_THEME_OBJECTS . 'core/core-theme.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/admin/module-admin-interface.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/admin/module-admin.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/customizer/module-customizer-interface.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/customizer/module-customizer.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/editor/module-editor-interface.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/editor/module-editor.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/features/module-features-interface.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/features/module-features.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/navigation/module-navigation-interface.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/navigation/module-navigation.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/notices/module-notices-interface.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/notices/module-notices.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/ui/module-ui-interface.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/ui/module-ui.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/widgets/module-widgets-interface.php';
-require_once WIREFRAME_THEME_OBJECTS . 'module/widgets/module-widgets.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'core/core-module-abstract.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'core/core-container-interface.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'core/core-container.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'core/core-enqueue-interface.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'core/core-enqueue.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'core/core-language-interface.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'core/core-language.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'core/core-plugin-interface.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'core/core-plugin.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/notices/module-notices-interface.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/notices/module-notices.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/admin/module-admin-interface.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/admin/module-admin.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/cpt/module-cpt-interface.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/cpt/module-cpt.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/dbtables/module-dbtables-interface.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/dbtables/module-dbtables.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/options/module-options-interface.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/options/module-options.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/settings/module-settings-interface.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/settings/module-settings.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/shortcode/module-shortcode-interface.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/shortcode/module-shortcode.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/taxonomy/module-taxonomy-interface.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/taxonomy/module-taxonomy.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/ui/module-ui-interface.php';
+require_once WIREFRAME_PLUGIN_OBJECTS . 'module/ui/module-ui.php';
 ```
 _Example loading class files with Autoloading:_
 
 ```php
-require_once WIREFRAME_THEME_DEV . 'vendor/autoload.php';
+require_once WIREFRAME_PLUGIN_DEV . 'vendor/autoload.php';
 ```
 
 | 💡 **TIP** |
@@ -131,7 +129,7 @@ Wireframe Plugin needs to wire objects to the Core_Container `$_storage` array. 
 _Example declaration for your services container:_
 
 ```php
-$wireframe_theme_container = new Core_Container();
+$wireframe_plugin_container = new Core_Container();
 ```
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
@@ -142,15 +140,16 @@ Your services objects need data, so you should grab them. You store your data in
 _Example:_
 
 ```php
-locate_template( WIREFRAME_THEME_API . 'config/config-language.php', true, true );
-locate_template( WIREFRAME_THEME_API . 'config/config-notices.php', true, true );
-locate_template( WIREFRAME_THEME_API . 'config/config-ui.php', true, true );
-locate_template( WIREFRAME_THEME_API . 'config/config-navigation.php', true, true );
-locate_template( WIREFRAME_THEME_API . 'config/config-widgets.php', true, true );
-locate_template( WIREFRAME_THEME_API . 'config/config-features.php', true, true );
-locate_template( WIREFRAME_THEME_API . 'config/config-customizer.php', true, true );
-locate_template( WIREFRAME_THEME_API . 'config/config-editor.php', true, true );
-locate_template( WIREFRAME_THEME_API . 'config/config-admin.php', true, true );
+require_once WIREFRAME_PLUGIN_API . 'config/config-language.php';
+require_once WIREFRAME_PLUGIN_API . 'config/config-notices.php';
+require_once WIREFRAME_PLUGIN_API . 'config/config-admin.php';
+require_once WIREFRAME_PLUGIN_API . 'config/config-dbtables.php';
+require_once WIREFRAME_PLUGIN_API . 'config/config-cpt.php';
+require_once WIREFRAME_PLUGIN_API . 'config/config-taxonomy.php';
+require_once WIREFRAME_PLUGIN_API . 'config/config-shortcode.php';
+require_once WIREFRAME_PLUGIN_API . 'config/config-options.php';
+require_once WIREFRAME_PLUGIN_API . 'config/config-settings.php';
+require_once WIREFRAME_PLUGIN_API . 'config/config-ui.php';
 ```
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
@@ -161,8 +160,8 @@ Wireframe Plugin "_services_" are closures you register to be added to the (obje
 _Example of a Wireframe service with config data passed in:_
 
 ```php
-$wireframe_theme_container->language = function () {
-    return new Core_Language( wireframe_theme_config_language() );
+$wireframe_plugin_container->language = function () {
+    return new Core_Language( wireframe_plugin_config_language() );
 };
 ```
 
@@ -190,16 +189,17 @@ You can now "wire" all your dependencies together (hence, the name, _Wireframe_)
 _Example of multiple Wireframe services passed into the `Core_Theme` object:_
 
 ```php
-$wireframe_theme = new Core_Theme(
-    $wireframe_theme_container->language,
-    $wireframe_theme_container->notices,
-    $wireframe_theme_container->ui,
-    $wireframe_theme_container->navigation,
-    $wireframe_theme_container->widgets,
-    $wireframe_theme_container->features,
-    $wireframe_theme_container->customizer,
-    $wireframe_theme_container->editor,
-    $wireframe_theme_container->admin
+$wireframe_plugin = new Core_Plugin(
+    $wireframe_plugin_container->language,
+    $wireframe_plugin_container->admin,
+    $wireframe_plugin_container->notices,
+    $wireframe_plugin_container->cpt,
+    $wireframe_plugin_container->taxonomy,
+    $wireframe_plugin_container->shortcode,
+    $wireframe_plugin_container->options,
+    $wireframe_plugin_container->settings,
+    $wireframe_plugin_container->ui,
+    $wireframe_plugin_container->dbtables
 );
 ```
 
