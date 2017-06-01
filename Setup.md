@@ -14,7 +14,7 @@ Wireframe Plugin uses the [wireframe.php](https://github.com/mixatheme/wireframe
 
 | 💡 **TIP** |
 | --- |
-| Wireframe Plugins's [wireframe.php](https://github.com/mixatheme/wireframe-plugin/blob/master/wireframe_dev/wireframe.php) file can get large. We recommend using `code folding` in your `IDE` or `Text Editor`, then only work on the blocks you need at any given time. In case you're wondering, we use [Sublime Text 3](https://www.sublimetext.com/) with [Seti_UI](https://packagecontrol.io/packages/Seti_UI). |
+| Wireframe Plugin's [wireframe.php](https://github.com/mixatheme/wireframe-plugin/blob/master/wireframe_dev/wireframe.php) file can get large. We recommend using `code folding` in your `IDE` or `Text Editor`, then only work on the blocks you need at any given time. In case you're wondering, we use [Sublime Text 3](https://www.sublimetext.com/) with [Seti_UI](https://packagecontrol.io/packages/Seti_UI). |
 
 ### § 01. Namespaces
 Declare your PHP namespaces and any sub-namespace dependencies **in all of your class files**. In your [wireframe.php](https://github.com/mixatheme/wireframe-plugin/blob/master/wireframe_dev/wireframe.php) file, you should also declare any **sub-namespace dependencies** you need. If you create or extend a class, don't forget to add your namespace dependencies and maybe **recompile your autoloader** for changes to take effect.
@@ -219,7 +219,7 @@ register_deactivation_hook( __FILE__, array( $wireframe_plugin, 'deactivate' ) )
 
 | 💡 **TIP** |
 | --- |
-| After you get the hang of Wireframe Plugin, you'll probably want to condense things. Your custom theme may or may not need all the docblock comments we provided. You may also wish to put all of your includes into a single file, etc. We feel Wireframe Plugin can be more condensed to save on file size and file count, but we wanted to start you off with a structure we feel helps you the most! |
+| After you get the hang of Wireframe Plugin, you'll probably want to condense things. Your custom plugin may or may not need all the docblock comments we provided. You may also wish to put all of your includes into a single file, etc. We feel Wireframe Plugin can be more condensed to save on file size and file count, but we wanted to start you off with a structure we feel helps you the most! |
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
 
