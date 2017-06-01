@@ -121,16 +121,16 @@ Your services objects need data, so you should grab them. You store your data in
 _Example:_
 
 ```php
-require_once WIREFRAME_PLUGIN_API . 'config/config-language.php';
-require_once WIREFRAME_PLUGIN_API . 'config/config-notices.php';
-require_once WIREFRAME_PLUGIN_API . 'config/config-admin.php';
-require_once WIREFRAME_PLUGIN_API . 'config/config-dbtables.php';
-require_once WIREFRAME_PLUGIN_API . 'config/config-cpt.php';
-require_once WIREFRAME_PLUGIN_API . 'config/config-taxonomy.php';
-require_once WIREFRAME_PLUGIN_API . 'config/config-shortcode.php';
-require_once WIREFRAME_PLUGIN_API . 'config/config-options.php';
-require_once WIREFRAME_PLUGIN_API . 'config/config-settings.php';
-require_once WIREFRAME_PLUGIN_API . 'config/config-ui.php';
+require_once trailingslashit( WIREFRAME_PLUGIN_DIR . 'wireframe_cfg' ) . 'cfg-language.php';
+require_once trailingslashit( WIREFRAME_PLUGIN_DIR . 'wireframe_cfg' ) . 'cfg-notices.php';
+require_once trailingslashit( WIREFRAME_PLUGIN_DIR . 'wireframe_cfg' ) . 'cfg-admin.php';
+require_once trailingslashit( WIREFRAME_PLUGIN_DIR . 'wireframe_cfg' ) . 'cfg-dbtables.php';
+require_once trailingslashit( WIREFRAME_PLUGIN_DIR . 'wireframe_cfg' ) . 'cfg-cpt.php';
+require_once trailingslashit( WIREFRAME_PLUGIN_DIR . 'wireframe_cfg' ) . 'cfg-taxonomy.php';
+require_once trailingslashit( WIREFRAME_PLUGIN_DIR . 'wireframe_cfg' ) . 'cfg-shortcode.php';
+require_once trailingslashit( WIREFRAME_PLUGIN_DIR . 'wireframe_cfg' ) . 'cfg-options.php';
+require_once trailingslashit( WIREFRAME_PLUGIN_DIR . 'wireframe_cfg' ) . 'cfg-settings.php';
+require_once trailingslashit( WIREFRAME_PLUGIN_DIR . 'wireframe_cfg' ) . 'cfg-ui.php';
 ```
 
 [Top](https://github.com/mixatheme/wireframe-plugin/wiki/Setup#bootstrapping)
@@ -142,7 +142,7 @@ _Example of a Wireframe Plugin service with config data passed in:_
 
 ```php
 $wireframe_plugin_container->language = function () {
-    return new Core_Language( wireframe_plugin_config_language() );
+    return new Core_Language( wireframe_plugin_cfg_language() );
 };
 ```
 
@@ -150,7 +150,7 @@ _What does this code do?_
 
 1. Registers a language service with the Core_Container.
 2. Instantiates the Core_Language object.
-3. Pass-in config data from wireframe_plugin_config_language() function.
+3. Pass-in config data from wireframe_plugin_cfg_language() function.
 
 | 💡 **TIP** |
 | --- |
